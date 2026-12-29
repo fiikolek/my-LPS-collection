@@ -132,16 +132,17 @@ input[type=file]{border-radius:14px}
 .publish button.link{background:none;border:0;padding:0;font-size:13px}
 details.panel summary{font-size:17px}
 footer>a{display:block}
-.tiles2{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;width:100%}
+.tiles2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;width:100%}
 .tile{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;text-decoration:none;color:var(--cream);text-align:center;font-weight:700;overflow-wrap:anywhere;border-radius:14px}
 .tile:hover{background:#242f58}
-.tile svg{width:58px;height:58px;fill:var(--pink)}
+.tile{font-size:19px}
+.tile svg{width:132px;height:132px;max-width:100%;fill:var(--pink)}
 .tile.folder svg{fill:#ffc2da}
 #listLinks{display:block}
 #listLinks h2{text-align:center;margin:6px 0}
 #listLinks a.back{display:inline-block;color:var(--pink)}
 .tabs{flex-wrap:wrap}
-.tabs a{flex:1 1 30%}
+.tabs a{flex:1 1 22%}
 .tile svg,.tile.folder svg{fill:#fff}
 button.fold{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:8px 0 4px;background:none;border:0;border-bottom:2px solid #333f70;border-radius:0;color:var(--cream);font-weight:700;padding:6px}
 button.fold[hidden]{display:none}
@@ -155,17 +156,44 @@ h3.chev{cursor:pointer}
 .panel.shut>:not(h3){display:none!important}
 .copyRow .sell{grid-column:-2/-1;align-self:end}
 #setList .panel,#soldSets .panel{margin-top:8px}
+.trade{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;background:#ffe3ef;border-radius:24px;padding:12px 8px;margin:12px auto;max-width:620px}
+.trade .side{min-width:0;text-align:center}
+.trade input{background:transparent;border:0;border-bottom:2px dashed #ff9cc4;border-radius:0;color:#d63f7f;font-weight:700;text-align:center;padding:2px;margin-bottom:6px;color-scheme:light}
+.trade input::placeholder{color:#e98ab2}
+.trade .cells{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:#ff8fbd;border-radius:12px;padding:4px}
+.trade .cell{position:relative;aspect-ratio:1;background:#ffc2da;border-radius:8px;overflow:hidden}
+.trade .cell>*{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:0;margin:0;border:0;border-radius:8px;background:none;color:#a8235c;font-weight:700;font-size:12px;text-decoration:none}
+.trade .cell img{width:100%;height:100%;object-fit:contain}
+.trade .cell .plus{font-size:26px;font-weight:400;color:#d63f7f}
+.trade .cell i{position:absolute;top:0;right:4px;font-style:normal;color:#d63f7f}
+.trade small{display:block;color:#d63f7f;margin-top:4px}
+.trade .swap{display:flex;flex-direction:column;align-items:center;color:#ef5f9b;font-size:13px}
+.trade .swap svg{width:38px;height:38px;fill:#ff7fae}
+.found{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;margin-top:8px}
+.found button{display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:16px;padding:6px}
+.found img{width:64px;height:64px;object-fit:contain}
+.bigArt{max-width:360px;margin:0 auto 10px}
+#otherValue{font-weight:700;color:#ffc2da}
+.bigTiles,#tradeList{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:14px}
+.tradeTile{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:2px solid #333f70;border-radius:24px;padding:12px;text-align:center;text-decoration:none;color:var(--cream)}
+.tradeTile:hover{border-color:#ffc2da}
+.collage{display:grid;gap:4px;aspect-ratio:1;grid-auto-rows:1fr}
+.collage[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.collage[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.collage>span{display:flex;align-items:center;justify-content:center;background:#ffe3ef;color:#a8235c;border-radius:14px;overflow:hidden;min-height:0;font-weight:700}
+.collage img{width:100%;height:100%;object-fit:contain}
 </style>
-<style>.tiles2{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;width:100%}
+<style>.tiles2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;width:100%}
 .tile{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;text-decoration:none;color:var(--cream);text-align:center;font-weight:700;overflow-wrap:anywhere;border-radius:14px}
 .tile:hover{background:#242f58}
-.tile svg{width:58px;height:58px;fill:var(--pink)}
+.tile{font-size:19px}
+.tile svg{width:132px;height:132px;max-width:100%;fill:var(--pink)}
 .tile.folder svg{fill:#ffc2da}
 #listLinks{display:block}
 #listLinks h2{text-align:center;margin:6px 0}
 #listLinks a.back{display:inline-block;color:var(--pink)}
 .tabs{flex-wrap:wrap}
-.tabs a{flex:1 1 30%}
+.tabs a{flex:1 1 22%}
 .tile svg,.tile.folder svg{fill:#fff}
 button.fold{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:8px 0 4px;background:none;border:0;border-bottom:2px solid #333f70;border-radius:0;color:var(--cream);font-weight:700;padding:6px}
 button.fold[hidden]{display:none}
@@ -179,13 +207,40 @@ h3.chev{cursor:pointer}
 .panel.shut>:not(h3){display:none!important}
 .copyRow .sell{grid-column:-2/-1;align-self:end}
 #setList .panel,#soldSets .panel{margin-top:8px}
+.trade{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;background:#ffe3ef;border-radius:24px;padding:12px 8px;margin:12px auto;max-width:620px}
+.trade .side{min-width:0;text-align:center}
+.trade input{background:transparent;border:0;border-bottom:2px dashed #ff9cc4;border-radius:0;color:#d63f7f;font-weight:700;text-align:center;padding:2px;margin-bottom:6px;color-scheme:light}
+.trade input::placeholder{color:#e98ab2}
+.trade .cells{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:#ff8fbd;border-radius:12px;padding:4px}
+.trade .cell{position:relative;aspect-ratio:1;background:#ffc2da;border-radius:8px;overflow:hidden}
+.trade .cell>*{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:0;margin:0;border:0;border-radius:8px;background:none;color:#a8235c;font-weight:700;font-size:12px;text-decoration:none}
+.trade .cell img{width:100%;height:100%;object-fit:contain}
+.trade .cell .plus{font-size:26px;font-weight:400;color:#d63f7f}
+.trade .cell i{position:absolute;top:0;right:4px;font-style:normal;color:#d63f7f}
+.trade small{display:block;color:#d63f7f;margin-top:4px}
+.trade .swap{display:flex;flex-direction:column;align-items:center;color:#ef5f9b;font-size:13px}
+.trade .swap svg{width:38px;height:38px;fill:#ff7fae}
+.found{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;margin-top:8px}
+.found button{display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:16px;padding:6px}
+.found img{width:64px;height:64px;object-fit:contain}
+.bigArt{max-width:360px;margin:0 auto 10px}
+#otherValue{font-weight:700;color:#ffc2da}
+.bigTiles,#tradeList{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:14px}
+.tradeTile{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:2px solid #333f70;border-radius:24px;padding:12px;text-align:center;text-decoration:none;color:var(--cream)}
+.tradeTile:hover{border-color:#ffc2da}
+.collage{display:grid;gap:4px;aspect-ratio:1;grid-auto-rows:1fr}
+.collage[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.collage[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.collage>span{display:flex;align-items:center;justify-content:center;background:#ffe3ef;color:#a8235c;border-radius:14px;overflow:hidden;min-height:0;font-weight:700}
+.collage img{width:100%;height:100%;object-fit:contain}
 .stats a.contact{flex-basis:100%;color:#ffc2da;font-size:17px;font-weight:700;margin-top:4px}</style>
 </head><body><main>
 <h1>My LPS Collection</h1>
 <div id="stats" class="stats"></div>
-<nav class="tabs"><a id="tabOwn" href="#own">Collection</a><a id="tabLists" href="#lists">Lists</a></nav>
+<nav class="tabs"><a id="tabOwn" href="#own">Collection</a><a id="tabOthers" href="#others">Others</a><a id="tabLists" href="#lists">Lists</a></nav>
 <div id="detail" hidden></div>
 <div id="listLinks" hidden></div>
+<div id="others" hidden></div>
 <p id="listValue" hidden></p>
 <p id="summary"></p>
 <div id="finder" class="filters">
@@ -241,6 +296,20 @@ function card(p,big){
   if(p.count>1) a.append(el("span","×"+p.count,"count"));
   return a;
 }
+const others=SHOW.others||[];
+function otherArt(o){ const art=el("span","","collage"), c=el("span"), src=o.pics[0]||o.stock; art.dataset.n=1;
+  if(src){ const i=el("img"); i.src=src; i.alt=o.name; i.onerror=()=>i.replaceWith(el("span","No photo")); c.append(i) } else c.textContent="No photo";
+  art.append(c); return art }
+const otherLine=o=>[o.type,isNum(o.value)&&money(o.value)].filter(Boolean).join(" · ");
+function otherPage(o){
+  const back=el("button","← Back","back"); back.type="button";
+  back.onclick=()=>{ if(!moved){go("#others");return} moved--; if(framed){here=trail.pop(); render()} else {trail.pop(); history.back()} };
+  const art=otherArt(o); art.classList.add("bigArt");
+  const out=[back,el("h2",o.name),art,el("p",otherLine(o))];
+  if(o.pics.length>1){ const panel=el("div","","panel"), grid=el("div","","mine");
+    o.pics.forEach((src,n)=>{const f=el("figure"), i=el("img"); i.src=src; i.alt="Photo "+(n+1); f.append(i); grid.append(f)});
+    panel.append(el("h3","Photos"),grid); out.push(panel) }
+  return out }
 function petPage(p){
   const back=el("button","← Back","back"); back.type="button";
   back.onclick=()=>{ if(!moved){go("#own");return} moved--; if(framed){here=trail.pop(); render()} else {trail.pop(); history.back()} };
@@ -267,17 +336,22 @@ function foldPanels(){ $("detail").querySelectorAll("div.panel").forEach(box=>{ 
   t.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault(); t.onclick()}}; paint() }) }
 function render(){
   const [kind,...rest]=here.slice(1).split("/"); let name=""; try{name=decodeURIComponent(rest.join("/"))}catch(e){}
-  const pet=kind==="pet"&&byId[name], tab=kind==="lists"||kind==="folder"?"lists":"own", names=Object.keys(SHOW.lists);
+  const pet=kind==="pet"&&byId[name], other=kind==="other"&&others.find(o=>o.id===name), tab=kind==="lists"||kind==="folder"?"lists":kind==="others"||other?"others":"own", names=Object.keys(SHOW.lists);
   const folders=SHOW.folders||[], folderOf=n=>(SHOW.folderOf||{})[n]||"";
   const list=kind==="lists"&&names.includes(name)?name:"", folder=kind==="folder"&&folders.includes(name)?name:list?folderOf(list):"";
-  $("detail").hidden=!pet; $("detail").replaceChildren(...(pet?petPage(pet):[]));
-  ["grid","finder","summary"].forEach(i=>$(i).hidden=!!pet);
+  $("detail").hidden=!pet&&!other; $("detail").replaceChildren(...(pet?petPage(pet):other?otherPage(other):[]));
+  ["grid","finder","summary"].forEach(i=>$(i).hidden=!!pet||tab==="others");
+  $("others").hidden=!!pet||!!other||tab!=="others"; $("tabOthers").setAttribute("aria-pressed",tab==="others");
   $("tabLists").hidden=!names.length;
   $("tabOwn").setAttribute("aria-pressed",tab==="own"); $("tabLists").setAttribute("aria-pressed",tab==="lists");
   $("listLinks").hidden=!!pet||tab!=="lists"; $("listValue").hidden=!!pet||!list;
   if(!pet&&tab==="lists"&&!list) ["grid","finder","summary"].forEach(i=>$(i).hidden=true);
   barHead.hidden=$("finder").hidden;
-  if(pet){ foldPanels(); return }
+  if(pet||other){ foldPanels(); return }
+  if(tab==="others"){
+    const box=el("div","","bigTiles"), priced=others.filter(o=>isNum(o.value));
+    box.append(...others.slice().reverse().map(o=>{ const a=link("","#other/"+o.id,"tradeTile"); a.append(otherArt(o),el("b",o.name),el("small",otherLine(o))); return a }));
+    $("others").replaceChildren(el("p",others.length?"Others value: "+money(priced.reduce((s,o)=>s+o.value,0)):"Nothing here yet."),box); return }
   if(tab==="lists"){
     const folderHash=f=>f?"#folder/"+encodeURIComponent(f):"#lists", box=el("div","","tiles2"), out=[];
     if(list||folder) out.push(link(list&&folder?"← "+folder:"← All lists",folderHash(list?folder:""),"back"));
@@ -300,7 +374,7 @@ function render(){
   $("grid").replaceChildren(...shown.map(p=>card(p)));
   $("summary").textContent=shown.length+" of "+base.length+" pets";
 }
-["own","lists"].forEach(t=>{const a=$(t==="own"?"tabOwn":"tabLists"); a.onclick=e=>{ if(e.button||e.ctrlKey||e.metaKey||e.shiftKey) return; e.preventDefault(); go("#"+t) }});
+["own","others","lists"].forEach(t=>{const a=$("tab"+t[0].toUpperCase()+t.slice(1)); a.onclick=e=>{ if(e.button||e.ctrlKey||e.metaKey||e.shiftKey) return; e.preventDefault(); go("#"+t) }});
 window.addEventListener("popstate",()=>{here=location.hash; render()});
 ["q","cat","mold","ex","bonus","min","max","sort"].forEach(i=>$(i).addEventListener("input",render));
 $("reset").onclick=()=>{["q","cat","mold","ex","bonus","min","max"].forEach(i=>$(i).value=""); $("sort").value="num"; render()};

@@ -135,16 +135,17 @@ input[type=file]{border-radius:14px}
 .publish button.link{background:none;border:0;padding:0;font-size:13px}
 details.panel summary{font-size:17px}
 footer>a{display:block}
-.tiles2{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;width:100%}
+.tiles2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;width:100%}
 .tile{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;text-decoration:none;color:var(--cream);text-align:center;font-weight:700;overflow-wrap:anywhere;border-radius:14px}
 .tile:hover{background:#242f58}
-.tile svg{width:58px;height:58px;fill:var(--pink)}
+.tile{font-size:19px}
+.tile svg{width:132px;height:132px;max-width:100%;fill:var(--pink)}
 .tile.folder svg{fill:#ffc2da}
 #listLinks{display:block}
 #listLinks h2{text-align:center;margin:6px 0}
 #listLinks a.back{display:inline-block;color:var(--pink)}
 .tabs{flex-wrap:wrap}
-.tabs a{flex:1 1 30%}
+.tabs a{flex:1 1 22%}
 .tile svg,.tile.folder svg{fill:#fff}
 button.fold{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:8px 0 4px;background:none;border:0;border-bottom:2px solid #333f70;border-radius:0;color:var(--cream);font-weight:700;padding:6px}
 button.fold[hidden]{display:none}
@@ -158,6 +159,32 @@ h3.chev{cursor:pointer}
 .panel.shut>:not(h3){display:none!important}
 .copyRow .sell{grid-column:-2/-1;align-self:end}
 #setList .panel,#soldSets .panel{margin-top:8px}
+.trade{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;background:#ffe3ef;border-radius:24px;padding:12px 8px;margin:12px auto;max-width:620px}
+.trade .side{min-width:0;text-align:center}
+.trade input{background:transparent;border:0;border-bottom:2px dashed #ff9cc4;border-radius:0;color:#d63f7f;font-weight:700;text-align:center;padding:2px;margin-bottom:6px;color-scheme:light}
+.trade input::placeholder{color:#e98ab2}
+.trade .cells{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:#ff8fbd;border-radius:12px;padding:4px;aspect-ratio:1;min-height:0;align-content:start;grid-auto-rows:max-content;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#d63f7f #ffc2da}
+.trade .cell{position:relative;aspect-ratio:1;background:#ffc2da;border-radius:8px;overflow:hidden}
+.trade .cell>*{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:0;margin:0;border:0;border-radius:8px;background:none;color:#a8235c;font-weight:700;font-size:12px;text-decoration:none}
+.trade .cell img{width:100%;height:100%;object-fit:contain}
+.trade .cell .plus{font-size:26px;font-weight:400;color:#d63f7f}
+.trade .cell i{position:absolute;top:0;right:4px;font-style:normal;color:#d63f7f}
+.trade small{display:block;color:#d63f7f;margin-top:4px}
+.trade .swap{display:flex;flex-direction:column;align-items:center;color:#ef5f9b;font-size:13px}
+.trade .swap svg{width:38px;height:38px;fill:#ff7fae}
+.found{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;margin-top:8px}
+.found button{display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:16px;padding:6px}
+.found img{width:64px;height:64px;object-fit:contain}
+.bigArt{max-width:360px;margin:0 auto 10px}
+#otherValue{font-weight:700;color:#ffc2da}
+.bigTiles,#tradeList{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:14px}
+.tradeTile{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:2px solid #333f70;border-radius:24px;padding:12px;text-align:center;text-decoration:none;color:var(--cream)}
+.tradeTile:hover{border-color:#ffc2da}
+.collage{display:grid;gap:4px;aspect-ratio:1;grid-auto-rows:1fr}
+.collage[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.collage[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.collage>span{display:flex;align-items:center;justify-content:center;background:#ffe3ef;color:#a8235c;border-radius:14px;overflow:hidden;min-height:0;font-weight:700}
+.collage img{width:100%;height:100%;object-fit:contain}
 </style>
 </head>
 <body>
@@ -166,8 +193,8 @@ h3.chev{cursor:pointer}
 <h1>My LPS Collection</h1>
 <div id="stats" class="stats"></div>
 <div class="publish"><button id="publishBtn" type="button" class="pink">Publish to guest page</button><small id="publishMsg"></small><button id="connectToggle" type="button" class="link">GitHub connection</button>
-  <form id="connect" class="filters" hidden><label>GitHub user name<input id="ghUser" required></label><label>Repository name<input id="ghRepo" required></label><label>Access token<input id="ghToken" type="password" required></label><button class="pink">Connect and publish</button></form></div>
-<nav class="tabs"><a id="tabOwn" href="#own">Collection</a><a id="tabSold" href="#sold">Sold</a><a id="tabSets" href="#sets">Sets</a><a id="tabTraded" href="#traded">Traded</a><a id="tabAll" href="#all">All pets</a><a id="tabLists" href="#lists">My lists</a></nav>
+  <form id="connect" class="filters" hidden><label>GitHub user name<input id="ghUser" required></label><label>Repository name<input id="ghRepo" required></label><label>Access token<input id="ghToken" type="password" autocomplete="new-password" spellcheck="false" required></label><button class="pink">Connect and publish</button></form></div>
+<nav class="tabs"><a id="tabOwn" href="#own">Collection</a><a id="tabSold" href="#sold">Sold</a><a id="tabSets" href="#sets">Sets</a><a id="tabTraded" href="#traded">Traded</a><a id="tabOthers" href="#others">Others</a><a id="tabAll" href="#all">All pets</a><a id="tabLists" href="#lists">My lists</a></nav>
 <div id="detail" hidden></div>
 <div id="ownBar" hidden><button id="ownAdd" type="button" class="pink">+ Add</button>
   <form id="ownForm" class="filters" hidden>
@@ -200,15 +227,23 @@ h3.chev{cursor:pointer}
   </form>
   <div id="setList"></div></div>
 <div id="tradedBar" hidden><button id="tradedAdd" type="button" class="pink">+ Add trade</button>
-  <form id="tradedForm" class="filters" hidden>
-    <label>I got (numbers)<input id="tGot" required></label>
-    <label>I gave (numbers, optional)<input id="tGave"></label>
-    <label>Traded with<input id="tWho"></label>
-    <label>Date (DD.MM.YYYY)<input id="tDate" inputmode="numeric"></label>
-    <label class="check"><input id="tAdd" type="checkbox" checked><span>Add what I got to my collection</span></label>
-    <label class="check"><input id="tRemove" type="checkbox" checked><span>Remove what I gave</span></label>
-    <button class="pink">Save trade</button><small id="tMsg"></small>
-  </form></div>
+  <div id="tradedForm" hidden></div>
+  <div id="tradeList"></div></div>
+<div id="othersBar" hidden><button id="othersAdd" type="button" class="pink">+ Add item</button>
+  <form id="othersForm" class="filters" hidden>
+    <label>Name<input id="oName" required></label>
+    <label>Type<select id="oType"><option>NIB</option><option>Game</option><option>Other</option></select></label>
+    <label>Pet number(s), optional<input id="oNums"></label>
+    <label>Value<input id="oValue" type="number" min="0" step="any"></label>
+    <label>Paid<input id="oPaid" type="number" min="0" step="any"></label>
+    <label>Date bought (DD.MM.YYYY)<input id="oDate" inputmode="numeric"></label>
+    <label>My photos<input id="oPics" type="file" accept="image/*" multiple></label>
+    <label>Description (only I see it)<input id="oNote"></label>
+    <label class="check"><input id="oShow" type="checkbox" checked><span>Show to guests</span></label>
+    <button class="pink">Save item</button><small id="oMsg"></small>
+  </form>
+  <p id="otherValue"></p>
+  <div id="otherList" class="bigTiles"></div></div>
 <div id="listBar" hidden>
   <div class="filters">
     <label>Folder<select id="folder"></select></label>
@@ -299,7 +334,7 @@ const groupOf=p=>p.group||GROUPS[String(p.mold||"").replace(" (plush)","").repla
 ["Dogs & canines","Cats & felines","Rodents & small mammals","Birds","Sea animals","Reptiles & amphibians","Bugs","Farm animals & horses","Wild animals","Fantasy","Other"].forEach(x=>$("cat").add(new Option(x,x)));
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 let store=load("lpsStore",{lists:{},custom:[]});
-const defaults=()=>{ for(const [k,v] of Object.entries({desc:{},sets:{},folders:[],folderOf:{},tags:{},copies:{},trades:[],edits:{},privateLists:{},shownDesc:{},owned:[],sales:[],removed:[]})) store[k]=store[k]||v; };
+const defaults=()=>{ for(const [k,v] of Object.entries({desc:{},sets:{},folders:[],folderOf:{},tags:{},copies:{},trades:[],others:[],edits:{},privateLists:{},shownDesc:{},owned:[],sales:[],removed:[]})) store[k]=store[k]||v; };
 defaults();
 if(!store.noPresets){ ["Top priority","Can wait","Waiting for a good price","Nice to have","Only for completing a mold","Favorites, never trade"].forEach(n=>{if(store.lists[n]&&!store.lists[n].length) delete store.lists[n]}); store.noPresets=true; try{localStorage.setItem("lpsStore",JSON.stringify(store))}catch(e){} }
 // changes are sent to the guest page by themselves a little after the last one, once GitHub is connected
@@ -446,7 +481,7 @@ function stats(){
 }
 // pet pages and sets
 let view=null, moved=0;
-const hashFor=v=>v.set?"#set/"+encodeURIComponent(v.set):"#pet/"+encodeURIComponent(v.pet);
+const hashFor=v=>v.other?"#other/"+encodeURIComponent(v.other):v.trade?"#trade/"+encodeURIComponent(v.trade):v.set?"#set/"+encodeURIComponent(v.set):"#pet/"+encodeURIComponent(v.pet);
 // a plain click stays on the page; right-click, ctrl-click and middle-click use the link itself
 function link(text,hash,cls){ const a=el("a",text,cls); a.href=hash;
   a.onclick=e=>{ if(e.button||e.ctrlKey||e.metaKey||e.shiftKey) return; e.preventDefault(); go(hash) }; return a; }
@@ -455,7 +490,9 @@ function go(hash){ if(here!==hash){ moved++; trail.push(here); if(!framed) try{h
 function route(){
   const [kind,...rest]=here.slice(1).split("/"); let name=""; try{name=decodeURIComponent(rest.join("/"))}catch(e){}
   if(kind==="pet"||kind==="set"){ view=kind==="pet"?{pet:name}:{set:name}; if(!moved) tab=kind==="set"?"sold":ownedIds.has(name)?"own":"all"; render(); window.scrollTo(0,0); return }
-  view=null; tab=["own","sold","sets","traded","all","lists"].includes(kind)?kind:"own";
+  if(kind==="other"){ view={other:name}; tab="others"; render(); window.scrollTo(0,0); return }
+  if(kind==="trade"){ view={trade:name}; tab="traded"; render(); window.scrollTo(0,0); return }
+  view=null; tab=["own","sold","sets","traded","others","all","lists"].includes(kind)?kind:"own";
   openList=tab==="lists"&&Object.hasOwn(store.lists,name)?name:""; openFolder=openList?folderOf(openList):"";
   if(kind==="folder"){ tab="lists"; openFolder=store.folders.includes(name)?name:""; }
   render();
@@ -599,7 +636,7 @@ const restore=ids=>{ if(ids) store.removed=store.removed.filter(x=>!ids.includes
 function undo(s){ restore(s.removed); (s.taken||[]).forEach(({id,copy})=>{const p=findPet(id); if(p) store.copies[id]=[...copiesOf(p),copy]}); }
 const changedOwn=()=>{save(); refresh(); stats(); render()};
 const numOrNull=id=>$(id).value===""?null:Number($(id).value);
-["own","sold","sets","traded"].forEach(k=>$(k+"Add").onclick=()=>{$(k+"Form").hidden=!$(k+"Form").hidden; $(k+"Add").setAttribute("aria-expanded",!$(k+"Form").hidden)});
+["own","sold","sets","traded","others"].forEach(k=>$(k+"Add").onclick=()=>{$(k+"Form").hidden=!$(k+"Form").hidden; $(k+"Add").setAttribute("aria-expanded",!$(k+"Form").hidden); if(k==="traded") tradeIndex()});
 $("kind").onchange=()=>{$("setNameBox").hidden=$("kind").value!=="set"};
 const findNum=t=>byNumber(t.trim().replace(/^#/,"").toUpperCase());
 // any pet in the database, not only the ones I own
@@ -641,24 +678,118 @@ $("setsForm").onsubmit=e=>{e.preventDefault(); const msg=$("bMsg"), name=$("bNam
   if($("bOwn").checked) pets.forEach(p=>{ if(!ownedIds.has(pid(p))){ addToCollection(p); refresh() } });
   store.sets[name]={ids:[...new Set(pets.map(pid))], note:"", paid:numOrNull("bPaid"), bought, from:$("bFrom").value.trim(), soldFor:null, date:""};
   $("setsForm").reset(); msg.textContent="Set saved."; changedOwn() };
-$("tradedForm").onsubmit=e=>{e.preventDefault(); const msg=$("tMsg"), got=numbers($("tGot").value), gave=numbers($("tGave").value), a=got.map(findAny), b=gave.map(findAny), date=parseDate($("tDate").value);
-  const bad=[...got.filter((n,i)=>!a[i]),...gave.filter((n,i)=>!b[i])];
-  if(bad.length||!got.length){ msg.textContent="No pet with number: "+bad.join(", "); return }
-  if(date===null){ msg.textContent="Write the date as DD.MM.YYYY."; return }
+// trades: a board like the one in trading games, "Me" on the left is what I gave, "Them" is what I got
+const newDraft=()=>({me:"Me",who:"",date:"",note:"",gave:[],ids:[],add:true,remove:true});
+let draft=newDraft(), picking="", draftMsg="";
+const ARROWS='<path d="M8 30C10 16 20 8 33 8c8 0 14 3 18 8l6-6v22H35l8-8c-3-3-6-5-10-5-6 0-11 4-13 11zM56 34C54 48 44 56 31 56c-8 0-14-3-18-8l-6 6V32h22l-8 8c3 3 6 5 10 5 6 0 11-4 13-11z"/>';
+const petPic=(p,id)=>(photos["main:"+id]||[])[0]||p.photo||(photos["pet:"+id]||[])[0]||"";
+function picture(p,id){ const src=petPic(p,id); if(!src) return el("span",label(p));
+  const i=el("img"); i.src=src; i.alt=label(p)+" "+p.mold; i.onerror=()=>i.replaceWith(el("span",label(p))); return i }
+function board(t,editable){
+  const wrap=el("div","","trade");
+  const side=(nameKey,listKey,caption)=>{
+    const col=el("div","","side"), name=el("input"), grid=el("div","","cells"), list=t[listKey];
+    name.value=t[nameKey]||""; name.placeholder=nameKey==="me"?"Me":"Them"; name.setAttribute("aria-label",nameKey==="me"?"My name":"Their name");
+    name.oninput=()=>{t[nameKey]=name.value; if(!editable) save()};
+    // three rows are visible; a new row appears only when the last one is full, and the board scrolls
+    const count=Math.max(9,Math.ceil((list.length+(editable?1:0))/3)*3);
+    for(let n=0;n<count;n++){ const id=list[n], p=id&&findPet(id), cell=el("div","","cell");
+      if(p){ if(editable){ const b=el("button"); b.type="button"; b.title="Remove "+label(p); b.setAttribute("aria-label",b.title); b.append(picture(p,id),el("i","×")); b.onclick=()=>{list.splice(n,1); render()}; cell.append(b) }
+             else { const a=link("",hashFor({pet:id})); a.title=label(p)+" "+p.mold; a.append(picture(p,id)); cell.append(a) } }
+      else if(editable && n===list.length){ const b=el("button","+","plus"); b.type="button"; b.setAttribute("aria-label","Add a pet: "+caption);
+             b.onclick=()=>{picking=picking===listKey?"":listKey; render(); const q=$("pickNum"); if(q) q.focus()}; cell.append(b) }
+      grid.append(cell) }
+    col.append(name,grid,el("small",caption)); if(editable&&list.length>=9) requestAnimationFrame(()=>grid.scrollTop=grid.scrollHeight); return col };
+  const mid=el("div","","swap"), icon=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  icon.setAttribute("viewBox","0 0 64 64"); icon.innerHTML=ARROWS; mid.append(el("b","TRADE"),icon);
+  wrap.append(side("me","gave","I gave"),mid,side("who","ids","I got")); return wrap }
+function picker(){
+  const box=el("div","","panel"), l=el("label",picking==="gave"?"Search by number: what I gave":"Search by number: what I got"), q=el("input"), found=el("div","","found");
+  q.id="pickNum"; q.inputMode="numeric"; l.append(q);
+  q.oninput=()=>{ const n=q.value.trim().replace(/^#/,"").toUpperCase(), seen=new Set();
+    const hits=n?[...OWN,...everyPet()].filter(p=>{const id=pid(p), ok=String(p.number).toUpperCase().startsWith(n)&&!seen.has(id); if(ok) seen.add(id); return ok})
+      .sort((a,b)=>String(a.number).localeCompare(String(b.number),undefined,{numeric:true})).slice(0,12):[];
+    found.replaceChildren(...hits.map(p=>{const b=el("button"); b.type="button"; b.append(picture(p,pid(p)),el("b",label(p)),el("small",p.mold));
+      b.onclick=()=>{draft[picking].push(pid(p)); picking=""; draftMsg=""; render()}; return b}));
+    if(n&&!hits.length) found.append(el("small","No pet with that number.")) };
+  q.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault(); found.querySelector("button")?.click()}};
+  box.append(l,found); return box }
+function check(text,key){ const l=el("label","","check"), c=el("input"); c.type="checkbox"; c.checked=draft[key]; c.onchange=()=>draft[key]=c.checked; l.append(c,el("span",text)); return l }
+function draftForm(){
+  const row=el("div","","filters"), save_=el("button","Save trade","pink"); save_.type="button";
+  save_.onclick=saveTrade;
+  const d=el("label","Date (DD.MM.YYYY)"), di=el("input"); di.inputMode="numeric"; di.value=draft.date; di.oninput=()=>draft.date=di.value; d.append(di);
+  row.append(d,check("Add what I got to my collection","add"),check("Remove what I gave","remove"));
+  return [board(draft,true), ...(picking?[picker()]:[]), notesBox("Description and condition",draft.note,v=>draft.note=v), photoBox("trade:draft"), row, save_, el("small",draftMsg)] }
+async function saveTrade(){
+  const a=draft.ids.map(findPet).filter(Boolean), b=draft.gave.map(findPet).filter(Boolean), date=parseDate(draft.date);
+  if(!a.length&&!b.length){ draftMsg="Add at least one pet with +."; render(); return }
+  if(date===null){ draftMsg="Write the date as DD.MM.YYYY."; render(); return }
   const removed=[], taken=[];
-  if($("tRemove").checked) b.forEach(p=>{const id=pid(p); if(!ownedIds.has(id)||removed.includes(id)) return; const list=[...copiesOf(p)]; if(list.length>1){taken.push({id,copy:list.pop()}); store.copies[id]=list} else removed.push(id)});
+  if(draft.remove) b.forEach(p=>{const id=pid(p); if(!ownedIds.has(id)||removed.includes(id)) return; const list=[...copiesOf(p)]; if(list.length>1){taken.push({id,copy:list.pop()}); store.copies[id]=list} else removed.push(id)});
   store.removed=[...new Set([...store.removed,...removed])]; refresh();
-  const added=$("tAdd").checked?a.map(p=>{const x=addToCollection(p); refresh(); return x}):[];
-  store.trades.push({id:String(Date.now()), ids:a.map(pid), gave:b.map(pid), who:$("tWho").value.trim(), date, removed, taken, added});
-  $("tradedForm").reset(); msg.textContent="Trade saved."; changedOwn() };
+  const added=draft.add?a.map(p=>{const x=addToCollection(p); refresh(); return x}):[];
+  const id=String(Date.now()), pics=photos["trade:draft"]||[];
+  store.trades.push({id, ids:a.map(pid), gave:b.map(pid), me:draft.me.trim(), who:draft.who.trim(), date, note:draft.note, removed, taken, added});
+  if(pics.length){ putPhotos("trade:"+id,pics); putPhotos("trade:draft",[]) }
+  draft=newDraft(); picking=""; draftMsg=""; $("tradedForm").hidden=true; $("tradedAdd").setAttribute("aria-expanded","false"); changedOwn() }
+function tradeTile(t){
+  const a=link("",hashFor({trade:t.id}),"tradeTile"), list=(t.ids.length?t.ids:t.gave), art=el("span","","collage");
+  art.dataset.n=list.length===1?1:list.length<=4?2:3;
+  list.slice(0,9).forEach(id=>{const p=findPet(id); if(p){const c=el("span"); c.append(picture(p,id)); art.append(c)}});
+  const names=list.map(findPet).filter(Boolean).map(label).join(", ");
+  a.append(art, el("b",names), el("small",[t.who&&"with "+t.who, showDate(t.date)].filter(Boolean).join(" · ")));
+  return a }
+// other things in the collection: boxed pets, games and so on
+const otherNums=o=>String(o.nums||"").split(/[,;\s]+/).map(n=>n.replace(/^#/,"").toUpperCase()).filter(Boolean);
+// without a photo of my own, a box photo of the same line stands in
+function stockPhoto(o){ if(typeof BOXES==="undefined") return ""; const name=String(o.name).toLowerCase(), same=b=>name.includes(b[0].toLowerCase());
+  for(const n of otherNums(o)){ const list=BOXES[n]; if(list) return (list.find(same)||(o.type==="NIB"?list[0]:[]))[2]||"" }
+  if(otherNums(o).length) return "";
+  for(const list of Object.values(BOXES)){ const hit=list.find(b=>b[0].toLowerCase()===name.trim()); if(hit) return hit[2] }
+  return "" }
+function otherArt(o){ const art=el("span","","collage"), c=el("span"), src=(photos["other:"+o.id]||[])[0]||stockPhoto(o); art.dataset.n=1;
+  if(src){ const i=el("img"); i.src=src; i.alt=o.name; i.onerror=()=>i.replaceWith(el("span","No photo")); c.append(i) } else c.textContent="No photo";
+  art.append(c); return art }
+function otherIndex(){
+  const items=[...store.others].reverse(), priced=items.filter(o=>isNum(o.value));
+  $("otherValue").textContent=items.length?"Others value: "+money(sum(priced.map(o=>o.value))):"Nothing here yet.";
+  $("otherList").replaceChildren(...items.map(o=>{ const a=link("",hashFor({other:o.id}),"tradeTile");
+    a.append(otherArt(o), el("b",o.name), el("small",[o.type,isNum(o.value)&&money(o.value),o.hidden&&"hidden from guests"].filter(Boolean).join(" · "))); return a })) }
+function otherPage(o){
+  const form=el("div","","filters");
+  const field=(text,key,type)=>{const l=el("label",text), i=el("input"); if(type){i.type=type; i.min=0; i.step="any"} i.value=o[key]??""; i.onchange=()=>{ if(key==="name"&&!i.value.trim()){i.value=o.name; return} o[key]=type?(i.value===""?null:Number(i.value)):i.value.trim(); save(); render()}; l.append(i); form.append(l)};
+  field("Name","name"); const tl=el("label","Type"), ts=el("select"); ["NIB","Game","Other"].forEach(v=>ts.add(new Option(v,v))); ts.value=o.type; ts.onchange=()=>{o.type=ts.value; save(); render()}; tl.append(ts); form.append(tl);
+  field("Pet number(s)","nums"); field("Value","value","number"); field("Paid","paid","number"); form.append(dateField("Date bought",o,"bought"));
+  const sl=el("label","","check"), sc=el("input"); sc.type="checkbox"; sc.checked=!o.hidden; sc.onchange=()=>{o.hidden=!sc.checked; save()}; sl.append(sc,el("span","Show to guests")); form.append(sl);
+  const del=el("button","Delete item","back"); del.type="button"; del.onclick=()=>{ if(del.textContent!=="Tap again to delete"){del.textContent="Tap again to delete"; return} putPhotos("other:"+o.id,[]); store.others=store.others.filter(x=>x!==o); save(); go("#others") };
+  const art=otherArt(o); art.classList.add("bigArt");
+  const pets=otherNums(o).map(findAny).filter(Boolean), links=el("div","","chips"); pets.forEach(p=>links.append(linkBtn(label(p),{pet:pid(p)})));
+  return [el("h2",o.name), art, links, form, notesBox("Description",o.note||"",v=>o.note=v), photoBox("other:"+o.id), del] }
+$("othersForm").onsubmit=async e=>{e.preventDefault(); const msg=$("oMsg"), name=$("oName").value.trim(), bought=parseDate($("oDate").value);
+  if(!name){ msg.textContent="Type a name."; return }
+  if(bought===null){ msg.textContent="Write the date as DD.MM.YYYY."; return }
+  const o={id:String(Date.now()), name, type:$("oType").value, nums:$("oNums").value.trim(), value:numOrNull("oValue"), paid:numOrNull("oPaid"), bought, note:$("oNote").value.trim(), hidden:!$("oShow").checked};
+  const files=[...$("oPics").files], pics=[]; msg.textContent="Saving…";
+  for(const f of files){ try{pics.push(await shrink(f))}catch(x){} }
+  store.others.push(o); save(); if(pics.length) await putPhotos("other:"+o.id,pics);
+  $("othersForm").reset(); msg.textContent=files.length>pics.length?"Saved, but one file is not a photo I can read.":"Item saved."; render() };
+function tradeIndex(){
+  if(!$("tradedForm").hidden) $("tradedForm").replaceChildren(...draftForm()); else $("tradedForm").replaceChildren();
+  $("tradeList").replaceChildren(...[...store.trades].reverse().map(tradeTile));
+  if(!store.trades.length) $("tradeList").append(el("small","No trades added yet.")) }
+function tradePage(t){
+  const row=el("div","","filters"), del=el("button","Delete trade","back"); del.type="button";
+  row.append(dateField("Date",t,"date"));
+  del.onclick=()=>{ if(del.textContent!=="Tap again to delete"){del.textContent="Tap again to delete"; return} putPhotos("trade:"+t.id,[]); deleteTrade(t); go("#traded") };
+  const pets=[...new Set(t.ids)].map(findPet).filter(Boolean).flatMap(p=>{
+    const own=ownedIds.has(pid(p)), title=(box,text)=>{box.querySelector("h3").textContent=text+" "+label(p); return box};
+    const c=card(p); c.classList.add("hero");
+    return [c, ...(own?[title(copyBox(p),"Condition and copies")]:[]), title(tagBox(p),"My tags")] });
+  return [board(t,false), row, notesBox("Description and condition",t.note||"",v=>t.note=v), photoBox("trade:"+t.id), ...pets, del] }
 function deleteTrade(t){
   (t.added||[]).forEach(({id,copy,back})=>{ if(copy){ const p=findPet(id); if(p) store.copies[id]=copiesOf(p).slice(0,-1) } else { store.owned=store.owned.filter(x=>pid(x)!==id); delete store.copies[id]; if(back) store.removed.push(id) } });
   undo(t); store.trades=store.trades.filter(x=>x!==t); changedOwn() }
-function tradedCard(p){ const a=card(p), id=pid(p);
-  store.trades.filter(t=>t.ids.includes(id)).forEach(t=>{ const gave=t.gave.map(findPet).filter(Boolean).map(label).join(", ");
-    a.append(el("small",[t.who&&"with "+t.who, showDate(t.date), gave&&"gave "+gave].filter(Boolean).join(" · ")||"Traded"));
-    const b=el("button","Delete trade"); b.type="button"; b.onclick=()=>{ if(b.textContent!=="Tap again to delete"){b.textContent="Tap again to delete"; return} deleteTrade(t) }; a.append(b) });
-  return a }
 const folds=load("lpsFolds",{});
 const keepFolds=()=>{try{localStorage.setItem("lpsFolds",JSON.stringify(folds))}catch(e){}};
 const BARS=[["stats","Summary"],["listBar","Manage lists"],["addBar","Add missing pet"],["finder","Filters"]];
@@ -666,27 +797,29 @@ const barHeads=BARS.map(([id,title])=>{ const e=$(id), b=el("button",title,"fold
   const paint=()=>{const shut=!!folds[id]; e.classList.toggle("folded",shut); b.setAttribute("aria-expanded",!shut)};
   b.onclick=()=>{folds[id]=!folds[id]; keepFolds(); paint()}; e.before(b); paint(); return [e,b] });
 const syncFolds=()=>barHeads.forEach(([e,b])=>b.hidden=e.hidden);
-["own","sold","sets","traded"].forEach(k=>$(k+"Add").classList.add("chev"));
-["own","sold","sets","traded"].forEach(k=>$(k+"Add").setAttribute("aria-expanded","false"));
+["own","sold","sets","traded","others"].forEach(k=>$(k+"Add").classList.add("chev"));
+["own","sold","sets","traded","others"].forEach(k=>$(k+"Add").setAttribute("aria-expanded","false"));
 function foldPanels(){ $("detail").querySelectorAll("div.panel").forEach(box=>{ const t=box.querySelector(":scope>h3"); if(!t) return; const key="panel:"+t.textContent;
   const paint=()=>{box.classList.toggle("shut",!!folds[key]); t.setAttribute("aria-expanded",!folds[key])};
   t.className="chev"; t.tabIndex=0; t.setAttribute("role","button"); t.onclick=()=>{folds[key]=!folds[key]; keepFolds(); paint()};
   t.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault(); t.onclick()}}; paint() }) }
 function render(){
-  if(view && !(view.set ? Object.hasOwn(store.sets,view.set) : findPet(view.pet))) view=null;
+  if(view && !(view.other ? store.others.some(o=>o.id===view.other) : view.trade ? store.trades.some(t=>t.id===view.trade) : view.set ? Object.hasOwn(store.sets,view.set) : findPet(view.pet))) view=null;
   const v=view;
   $("detail").hidden=!v;
   ["grid","finder","summary"].forEach(id=>$(id).hidden=!!v);
   if(v){
     const back=el("button","← Back","back"); back.type="button"; back.onclick=()=>{ if(!moved){go("#"+tab); return} moved--; if(framed){here=trail.pop(); route()} else { trail.pop(); history.back() } };
-    $("detail").replaceChildren(back,...(v.set?setPage(v.set):petPage(findPet(v.pet))));
+    $("detail").replaceChildren(back,...(v.other?otherPage(store.others.find(o=>o.id===v.other)):v.trade?tradePage(store.trades.find(t=>t.id===v.trade)):v.set?setPage(v.set):petPage(findPet(v.pet))));
   } else $("detail").replaceChildren();
   if(!v) renderGrid();
   setIndex();
+  tradeIndex();
+  otherIndex();
   if(v) foldPanels();
-  ["own","sold","sets","traded","all","lists"].forEach(t=>$("tab"+t[0].toUpperCase()+t.slice(1)).setAttribute("aria-pressed",tab===t));
+  ["own","sold","sets","traded","others","all","lists"].forEach(t=>$("tab"+t[0].toUpperCase()+t.slice(1)).setAttribute("aria-pressed",tab===t));
   $("listBar").hidden=!!v||tab!=="lists"; if(v||tab!=="lists") $("listValue").hidden=true;
-  $("listLinks").hidden=!!v||tab!=="lists"; $("addBar").hidden=!!v||tab!=="all"; $("ownBar").hidden=!!v||tab!=="own"; $("soldBar").hidden=!!v||tab!=="sold"; $("setsBar").hidden=!!v||tab!=="sets"; $("tradedBar").hidden=!!v||tab!=="traded";
+  $("listLinks").hidden=!!v||tab!=="lists"; $("addBar").hidden=!!v||tab!=="all"; $("ownBar").hidden=!!v||tab!=="own"; $("soldBar").hidden=!!v||tab!=="sold"; $("setsBar").hidden=!!v||tab!=="sets"; $("tradedBar").hidden=!!v||tab!=="traded"; $("othersBar").hidden=!!v||tab!=="others";
   syncFolds();
   $("backupBox").hidden=!!v||tab==="all";
 }
@@ -697,10 +830,9 @@ function renderGrid(){
   const sorts={num:byNum, mold:(a,b)=>a.mold.localeCompare(b.mold)||byNum(a,b),
     low:(a,b)=>(a.price??Infinity)-(b.price??Infinity), high:(a,b)=>(b.price??-1)-(a.price??-1)};
   if(tab==="lists"){ fillLists(); listLinks() }
-  ["grid","finder","summary"].forEach(i=>$(i).hidden=!!view||tab==="sets"||(tab==="lists"&&!openList));
+  ["grid","finder","summary"].forEach(i=>$(i).hidden=!!view||tab==="sets"||tab==="traded"||tab==="others"||(tab==="lists"&&!openList));
   const chosen=store.lists[$("list").value]||[];
-  const traded=new Set(store.trades.flatMap(t=>t.ids));
-  const all=tab==="own"?OWN:tab==="sets"?[]:tab==="traded"?everyPet().filter(p=>traded.has(pid(p))):tab==="sold"?soldGroups():tab==="all"?everyPet():everyPet().filter(p=>chosen.includes(pid(p)));
+  const all=tab==="own"?OWN:tab==="sets"||tab==="others"?[]:tab==="traded"?[]:tab==="sold"?soldGroups():tab==="all"?everyPet():everyPet().filter(p=>chosen.includes(pid(p)));
   const list=all.filter(p=>
     (!q || (/^\d+$/.test(q) ? String(p.number).startsWith(q) : (p.mold+" "+groupOf(p)+" "+tags(p)).toLowerCase().includes(q))) &&
     (!$("ex").value || ($("ex").value==="*" ? !!p.exclusive : p.exclusive===$("ex").value)) &&
@@ -710,13 +842,13 @@ function renderGrid(){
     (min===null || (hasPrice(p) && p.price>=min)) &&
     (max===null || (hasPrice(p) && p.price<=max))
   ).sort(sorts[$("sort").value]);
-  $("grid").replaceChildren(...list.map(tab==="sold"?soldCard:tab==="traded"?tradedCard:card));
+  $("grid").replaceChildren(...list.map(tab==="sold"?soldCard:card));
   const priced=list.filter(hasPrice);
   $("listValue").hidden=tab!=="lists"||!!view||!$("list").value;
   $("listValue").textContent="List value: "+money(sum(all.filter(hasPrice).map(p=>p.price)))+(all.some(p=>!hasPrice(p))?" ("+all.filter(p=>!hasPrice(p)).length+" without a price)":"");
   $("summary").textContent = all.length ? list.length+" of "+all.length+" pets" : tab==="lists"?"This list is empty. Add pets from All pets or Collection.":tab==="sold"?"No sales added yet.":tab==="traded"?"No trades added yet.":"No pets added yet.";
 }
-["own","sold","sets","traded","all","lists"].forEach(t=>{const a=$("tab"+t[0].toUpperCase()+t.slice(1)); a.onclick=e=>{ if(e.button||e.ctrlKey||e.metaKey||e.shiftKey) return; e.preventDefault(); go("#"+t) }});
+["own","sold","sets","traded","others","all","lists"].forEach(t=>{const a=$("tab"+t[0].toUpperCase()+t.slice(1)); a.onclick=e=>{ if(e.button||e.ctrlKey||e.metaKey||e.shiftKey) return; e.preventDefault(); go("#"+t) }});
 window.addEventListener("popstate",()=>{here=location.hash; route()});
 $("moveTo").onchange=()=>{ if(!openList) return; store.folderOf[openList]=$("moveTo").value; save(); openFolder=folderOf(openList); render()};
 $("newFolder").onclick=()=>{const f=$("folderName").value.trim(); if(!f||store.folders.includes(f)) return; store.folders.push(f); save(); $("folderName").value=""; render()};
@@ -760,9 +892,10 @@ function publicData(){
     const mine=ownedIds.has(id)?copiesOf(p):[];
     pets[id]={number:p.number,mold:p.mold,group:groupOf(p),photo:(photos["main:"+id]||[])[0]||p.photo,price:mine.length===1&&isNum(mine[0].value)?mine[0].value:p.price,exclusive:p.exclusive,bonus:!!p.bonus,g2:G2_GEN(p),
       count:mine.length,conditions:[...new Set(mine.map(c=>c.cond).filter(Boolean))],tags:myTags(p),pics:mine.length?photos["pet:"+id]||[]:[]}; });
+  const others=store.others.filter(o=>!o.hidden).map(o=>({id:o.id,name:o.name,type:o.type,value:isNum(o.value)?o.value:null,pics:photos["other:"+o.id]||[],stock:stockPhoto(o)}));
   const value=sum(OWN.flatMap(p=>copiesOf(p).map(c=>worth(p,c))).filter(isNum));
   const folders=store.folders.filter(f=>shown.some(([n])=>folderOf(n)===f)), folderOfList=Object.fromEntries(shown.filter(([n])=>folderOf(n)).map(([n])=>[n,folderOf(n)]));
-  return {folders,folderOf:folderOfList,currency:CURRENCY,value,pets,own:OWN.map(pid),lists:Object.fromEntries(shown.map(([n,l])=>[n,l.filter(id=>pets[id])]))};
+  return {others,folders,folderOf:folderOfList,currency:CURRENCY,value,pets,own:OWN.map(pid),lists:Object.fromEntries(shown.map(([n,l])=>[n,l.filter(id=>pets[id])]))};
 }
 const publicFile=()=>new Blob(["const SHOW="+JSON.stringify(publicData())+";\n"],{type:"text/javascript"});
 // publishing writes public-data.js into the GitHub repository; the token stays in this browser only
@@ -772,6 +905,15 @@ let replaceOk=false;
 // the same fingerprint GitHub gives a file, to skip publishing when nothing guests see has changed
 const blobSha=async blob=>{ const body=new Uint8Array(await blob.arrayBuffer()), head=new TextEncoder().encode("blob "+body.length+"\0"), all=new Uint8Array(head.length+body.length);
   all.set(head); all.set(body,head.length); return [...new Uint8Array(await crypto.subtle.digest("SHA-1",all))].map(x=>x.toString(16).padStart(2,"0")).join("") };
+// keeps GitHub's own explanation, so the message can say what is really wrong
+async function refused(res,writing){ let said=""; try{said=(await res.json()).message||""}catch(e){} return Object.assign(new Error(said),{status:res.status,writing}) }
+function explain(e,c){
+  const says=e.status?" (GitHub says: "+e.status+" "+e.message+")":"";
+  if(e.status===401) return "GitHub does not recognise this token. Copy the whole token, starting with github_pat_, and paste it again."+says;
+  if(e.status===403 && /rate limit/i.test(e.message)) return "Too many tries. Wait a while and press Publish again."+says;
+  if(e.status===403 || (e.status===404 && e.writing)) return "The token is real but may not write to this repository. On GitHub edit the token: Repository access > Only select repositories > "+c.repo+", then Permissions > Contents > Read and write."+says;
+  if(e.status===404) return "Repository not found. Check the user name and repository name, and that the token has access to it."+says;
+  return e.status?"Publishing failed."+says:"Publishing failed. Check your internet and try again." }
 async function publish(auto){
   const c=github(), msg=$("publishMsg"), b=$("publishBtn");
   if(!c){ $("connect").hidden=false; msg.textContent="Connect GitHub once on this device."; return }
@@ -781,21 +923,23 @@ async function publish(auto){
   try{
     const url="https://api.github.com/repos/"+c.user+"/"+c.repo+"/contents/public-data.js", headers={Authorization:"Bearer "+c.token,Accept:"application/vnd.github.object+json"};
     const old=await fetch(url,{headers,cache:"no-store"});
-    if(!old.ok && old.status!==404) throw new Error(old.status);
+    if(!old.ok && old.status!==404) throw await refused(old,false);
     const sha=old.ok?(await old.json()).sha:undefined, file=publicFile();
     let mine; try{mine=localStorage.getItem("lpsSha")}catch(e){}
     if(sha && sha===await blobSha(file)){ try{localStorage.setItem("lpsSha",sha)}catch(e){} clean(); msg.textContent="The guest page is up to date."; return }
     if(sha && sha!==mine && (auto || !replaceOk)){ if(!auto) replaceOk=true;
       msg.textContent="The guest page was not last published from this device. Publishing replaces it with what is on this device. "+(auto?"Press Publish if you want that.":"Tap again to do it."); return }
     const res=await fetch(url,{method:"PUT",headers,body:JSON.stringify({message:"Update guest page",content:await base64(file),sha})});
-    if(!res.ok) throw new Error(res.status);
+    if(!res.ok) throw await refused(res,true);
     const done=await res.json(); try{localStorage.setItem("lpsSha",done.content.sha)}catch(e){} clean();
     replaceOk=false; msg.textContent="Published. Guests will see it in a few minutes.";
-  }catch(e){ msg.textContent=/401|403/.test(e.message)?"GitHub refused the token. Connect again.":/404/.test(e.message)?"Repository not found. Check the name and the token.":"Publishing failed. Check your internet and try again."; if(/401|403|404/.test(e.message)) $("connect").hidden=false }
+  }catch(e){ msg.textContent=explain(e,c); if([401,403,404].includes(e.status)) $("connect").hidden=false }
   finally{ publishing=false; b.disabled=false }
 }
-$("publishBtn").onclick=()=>publish(false);
-$("connect").onsubmit=e=>{e.preventDefault(); try{localStorage.setItem("lpsGithub",JSON.stringify({user:$("ghUser").value.trim(),repo:$("ghRepo").value.trim(),token:$("ghToken").value.trim()}))}catch(x){}
+$("publishBtn").onclick=()=>{ if(!$("connect").hidden && $("ghToken").value.trim()) $("connect").requestSubmit(); else publish(false) };
+$("connect").onsubmit=e=>{e.preventDefault(); const token=$("ghToken").value.replace(/[^A-Za-z0-9_]/g,"");
+  if(!/^(github_pat_|ghp_)/.test(token)){ $("publishMsg").textContent="That is not a GitHub token. It starts with github_pat_. Your browser may have filled in your page password instead."; return }
+  try{localStorage.setItem("lpsGithub",JSON.stringify({user:$("ghUser").value.trim(),repo:$("ghRepo").value.trim(),token}))}catch(x){}
   $("connect").reset(); $("connect").hidden=true; publish(false)};
 $("connectToggle").onclick=()=>{$("connect").hidden=!$("connect").hidden};
 const site=/^(.+)\.github\.io$/.exec(location.hostname);
